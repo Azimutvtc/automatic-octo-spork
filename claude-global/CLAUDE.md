@@ -24,8 +24,9 @@ que l'utilisateur n'a pas demandées. Adapter l'analyse au secteur de chaque pro
 mécaniquement les mêmes fonctionnalités partout. Respecter les modèles économiques validés.
 
 ## 3. Périmètre et inventaire
-- Projets : AZIMUT (VTC : Client, Chauffeur, Gestion, Manager, site), applications indépendantes du
-  « réseau » suivies dans Studio Control, autres projets de l'utilisateur, et tout projet futur.
+- Projets : AZIMUT (VTC : Client, Chauffeur, Gestion, Manager, site), autres projets de l'utilisateur, et
+  tout projet futur. **Studio Control et son « réseau d'applications » sont hors du périmètre de ce travail** :
+  ils ont leur propre atelier (tâche programmée de nuit) ; ne pas les modifier, ne pas y écrire.
 - Chaque projet a une fiche : objectif, secteur, public, modèle économique, architecture, technologies,
   dépôts, environnements, fonctionnalités, dépendances, coûts, avancement, risques, concurrents,
   potentiel, prochaines étapes. Un projet inaccessible n'est jamais déclaré audité.
@@ -116,9 +117,8 @@ Comparer avant/après chaque amélioration importante.
   transmis sans autorisation ; aucune limitation contournée ; jamais simulé.
 
 ## 13. Supervision et automatisations
-- Plateforme existante : l'artefact **Studio Control** de l'utilisateur (base : projets, tâches, tests,
-  anomalies, versions, dépenses, décisions), traité la nuit par la tâche programmée « Passage de l'atelier
-  Studio Control ». L'enrichir plutôt que créer une autre plateforme ; ne pas perturber l'atelier.
+- Supervision d'Azimut : `docs/pilotage/` du dépôt `azimut` (diagnostic, notes, plan, état de reprise).
+  Toute plateforme de supervision supplémentaire est proposée avant d'être créée.
 - Données réelles ou étiquetées « estimation » ; commandes reliées à un mécanisme d'exécution réel,
   avec authentification, traçabilité et confirmation des opérations sensibles.
 - Automatisations indépendantes des conversations (CI GitHub Actions, tâches programmées) : vérifier leur
