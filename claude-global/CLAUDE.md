@@ -25,8 +25,9 @@ mécaniquement les mêmes fonctionnalités partout. Respecter les modèles écon
 
 ## 3. Périmètre et inventaire
 - Projets : AZIMUT (VTC : Client, Chauffeur, Gestion, Manager, site), autres projets de l'utilisateur, et
-  tout projet futur. **Studio Control et son « réseau d'applications » sont hors du périmètre de ce travail** :
-  ils ont leur propre atelier (tâche programmée de nuit) ; ne pas les modifier, ne pas y écrire.
+  tout projet futur. **Ne sont plus à gérer (décision du 5 déc. 2026)** : Studio
+  Control, son « réseau d'applications » (ESSENTIEL Senior, Mon Bilan ESSENTIEL, Retour de soirée), AQA,
+  Saison & Sarment, La Belle Assiette, Meublé en règle, Noisette. Ne pas les modifier ni les auditer.
 - Chaque projet a une fiche : objectif, secteur, public, modèle économique, architecture, technologies,
   dépôts, environnements, fonctionnalités, dépendances, coûts, avancement, risques, concurrents,
   potentiel, prochaines étapes. Un projet inaccessible n'est jamais déclaré audité.
