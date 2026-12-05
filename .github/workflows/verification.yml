@@ -1,0 +1,19 @@
+name: Vérification de la configuration
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Tests du hook secret-guard
+        run: bash claude-global/tests/secret-guard.test.sh
+      - name: Installation dans un HOME vide
+        run: HOME="$RUNNER_TEMP/home" bash claude-global/install.sh
+      - name: Recherche de secrets (gitleaks, image officielle)
+        run: docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.21.2 git /repo --redact -v

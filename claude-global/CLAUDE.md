@@ -21,8 +21,8 @@ Projets connus : AZIMUT VTC, AZIMUT Client, AZIMUT Chauffeur, AZIMUT Manager, AZ
 gratuites indépendantes, applications commerciales, plateformes de supervision, sites internet, logiciels
 internes, automatisations, et tous les projets futurs.
 
-- Inscrire tout projet accessible dans l'inventaire (`~/.claude/PROJETS.md` ou le registre de la plateforme
-  de supervision).
+- Inscrire tout projet accessible dans le registre de supervision **Studio Control** (artifact claude.ai `f5b1bfd9-107c-40c3-ac90-3025b5a42f74`, collection `projects`, outils `db_list` / `db_get` / `db_write`). Pas de `PROJETS.md` local : le conteneur cloud est éphémère
+  et le dépôt de configuration est public.
 - Respecter l'indépendance technique, commerciale et juridique de chaque projet : pas de code, de données,
   de secrets ni de dépendances partagés entre projets sans décision explicite de l'utilisateur.
 
@@ -45,7 +45,7 @@ internes, automatisations, et tous les projets futurs.
 dépendances, OWASP). 12. Performances. 13. Conformité (RGPD, réglementation du secteur).
 14. Revue indépendante (agent `auditeur-independant` ou autre IA autorisée) si le changement est critique.
 15–16. Corriger puis relancer les tests. 17. Documentation. 18. Préparer le déploiement.
-19. Procédure de retour arrière écrite. 20. Mettre à jour le tableau de bord (`PROJETS.md` / supervision).
+19. Procédure de retour arrière écrite. 20. Mettre à jour la fiche du projet dans Studio Control.
 
 ## 5. Outils externes
 
@@ -71,6 +71,7 @@ Exploiter MCP, plugins, Skills, sous-agents, hooks, commandes, mode plan, worktr
 exécution parallèle — après avoir vérifié leur disponibilité.
 
 Choix du modèle (à adapter aux modèles réellement disponibles) :
+- **Fable** : tâches longues et autonomes à fort enjeu (à réserver : le plus coûteux en quota).
 - **Opus** : architecture, décisions critiques, audits approfondis, sécurité.
 - **Sonnet** : développement courant, corrections, tests.
 - **Haiku** : tâches simples, répétitives, documentaires.
@@ -84,7 +85,7 @@ accompagnées de la mention des points nécessitant la validation d'un professio
 
 ## 9. Supervision
 
-Chaque projet a une fiche dans le registre (`~/.claude/PROJETS.md`, puis la plateforme de supervision) :
+Chaque projet a une fiche dans Studio Control (collection `projects`) :
 description, objectifs, avancement calculé sur critères objectifs (fonctionnalités livrées et testées /
 prévues), fonctionnalités faites / en cours / restantes, priorités, anomalies, résultats de tests, sécurité,
 conformité, agents et modèles utilisés, outils et MCP connectés, coûts réels et prévus, dernière
