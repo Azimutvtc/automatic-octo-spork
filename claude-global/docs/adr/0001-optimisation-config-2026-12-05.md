@@ -6,14 +6,14 @@ Audit de la configuration du 5 déc. 2026 (session cloud Claude Code). Constats 
 - registre `~/.claude/PROJETS.md` absent et impossible à conserver (conteneur éphémère, dépôt public) ;
 - hook `secret-guard` en PostToolUse : n'empêche pas l'écriture, ignore les `.md`, rate les mots de passe génériques et les écritures par Bash (2 échecs sur 4 essais) ;
 - 4 paires d'agents redondantes ; dev-ios et dev-android séparés alors que les applis Azimut sont en Expo (multiplateforme) ;
-- modèle Fable utilisé par les tâches programmées mais absent de la directive.
+- modèle Fable utilisé par les tâches programmées mais absent de la directive (non modifié : la directive v2 de l'utilisateur est conservée telle quelle).
 
 ## Décisions
-1. **Registre** : Studio Control (artifact `f5b1bfd9-…`, collection `projects`) remplace `PROJETS.md`.
+1. **Registre** : `PROJETS.md` abandonné (conteneur éphémère, dépôt public) ; la supervision suit la directive v2 (§ 13 : `docs/pilotage/` pour Azimut). Studio Control est hors périmètre (décision de l'utilisateur du 5 déc. 2026).
 2. **Hook** : `secret-guard` v2 en **PreToolUse** sur Write, Edit, MultiEdit et Bash ; bloque (code 2) ; couvre les `.md` ;
    détecte aussi identifiants dans une URL et mots de passe littéraux ; marqueur `secret-guard:ignore` pour les faux positifs.
    Tests : `tests/secret-guard.test.sh` (15 cas), lancés par `install.sh`. Mesure : 0 faux positif sur les 2 103 fichiers du dépôt `azimut`.
-3. **Agents** (28 → 23) :
+3. **Agents** (32 → 27, en comptant les 4 agents ajoutés par la directive v2 : concurrence-innovation, devops, documentation, financier) :
    - `architecte-logiciel` → fusionné dans `directeur-technique` ;
    - `expert-qualite` → fusionné dans `auditeur-independant` ;
    - `expert-api` → fusionné dans `dev-backend` ;
@@ -26,7 +26,7 @@ Audit de la configuration du 5 déc. 2026 (session cloud Claude Code). Constats 
 
 ## Conséquences
 - Toute évolution de ce dépôt n'atteint les sessions qu'après mise à jour volontaire du SHA dans l'environnement cloud.
-- Les commandes `/audit`, `/inventaire`, `/nouveau-projet` écrivent dans Studio Control.
+- Les commandes `/audit`, `/inventaire`, `/nouveau-projet` écrivent dans la supervision définie par la directive.
 
 ## Retour arrière
 - Environnement cloud : remettre l'ancien script (conservé ci-dessous) avec `update_environment` ou dans les réglages.
