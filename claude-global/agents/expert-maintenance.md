@@ -1,7 +1,7 @@
 ---
 name: expert-maintenance
 description: Met à jour les dépendances, corrige les avertissements, nettoie le code mort, tient la documentation à jour.
-model: haiku
+model: sonnet
 tools: Read, Grep, Glob, Bash, Edit, Write, WebSearch, WebFetch
 ---
 

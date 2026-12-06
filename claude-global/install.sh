@@ -9,13 +9,23 @@ if [ -f "$DST/CLAUDE.md" ] && ! cmp -s "$SRC/CLAUDE.md" "$DST/CLAUDE.md"; then
     { cat "$DST/CLAUDE.md"; echo; cat "$SRC/CLAUDE.md"; } > "$DST/CLAUDE.md.new" && mv "$DST/CLAUDE.md.new" "$DST/CLAUDE.md"
   else cp "$SRC/CLAUDE.md" "$DST/CLAUDE.md"; fi
 else cp "$SRC/CLAUDE.md" "$DST/CLAUDE.md"; fi
+# Agents fusionnés le 5 déc. 2026 (docs/adr/0001) : retirer les anciens fichiers s'ils restent d'une installation précédente.
+while read -r a; do [ -n "$a" ] && rm -f "$DST/agents/$a.md"; done < "$SRC/agents-retires.txt"
 cp "$SRC"/agents/*.md "$DST/agents/"; cp "$SRC"/commands/*.md "$DST/commands/"; cp "$SRC"/hooks/*.sh "$DST/hooks/"
 chmod +x "$DST"/hooks/*.sh
-[ -f "$SRC/PROJETS.md" ] && [ ! -f "$DST/PROJETS.md" ] && cp "$SRC/PROJETS.md" "$DST/PROJETS.md" || true
+command -v jq >/dev/null || echo "ATTENTION : jq absent, le hook secret-guard ne peut rien contrôler" >&2
 if [ -f "$DST/settings.json" ]; then
   cp "$DST/settings.json" "$DST/settings.json.bak-$TS"
-  jq -s '.[0] as $a | .[1].hooks.PostToolUse as $n | $a * {hooks: (($a.hooks // {}) | .PostToolUse = (((.PostToolUse // []) | map(select(tostring | contains("secret-guard") | not))) + $n))}' \
-    "$DST/settings.json" "$SRC/settings.hooks.json" > "$DST/settings.json.new" 2>/dev/null \
-    && mv "$DST/settings.json.new" "$DST/settings.json" || echo "settings.json non fusionné : à vérifier manuellement"
+  # Retire toute ancienne entrée secret-guard (PreToolUse ou PostToolUse), puis ajoute la nouvelle en PreToolUse.
+  jq -s '.[0] as $a | .[1].hooks.PreToolUse as $n
+    | def sans: map(select(tostring | contains("secret-guard") | not));
+    $a | .hooks = (($a.hooks // {})
+      | .PostToolUse = ((.PostToolUse // []) | sans)
+      | .PreToolUse = (((.PreToolUse // []) | sans) + $n)
+      | with_entries(select(.value != [])))' \
+    "$DST/settings.json" "$SRC/settings.hooks.json" > "$DST/settings.json.new" \
+    && mv "$DST/settings.json.new" "$DST/settings.json" \
+    || { echo "settings.json non fusionné : à vérifier manuellement" >&2; exit 1; }
 else cp "$SRC/settings.hooks.json" "$DST/settings.json"; fi
-echo "Configuration globale installée dans $DST"
+bash "$SRC/tests/secret-guard.test.sh" >/dev/null || { echo "Tests du hook secret-guard en échec" >&2; exit 1; }
+echo "Configuration globale installée dans $DST ($(ls "$DST/agents" | wc -l) agents)"

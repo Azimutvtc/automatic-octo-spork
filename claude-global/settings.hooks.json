@@ -1,7 +1,7 @@
 {
   "hooks": {
-    "PostToolUse": [
-      { "matcher": "Write|Edit|MultiEdit",
+    "PreToolUse": [
+      { "matcher": "Write|Edit|MultiEdit|Bash",
         "hooks": [ { "type": "command", "command": "$HOME/.claude/hooks/secret-guard.sh", "timeout": 10 } ] }
     ]
   }
