@@ -1,0 +1,11 @@
+{
+  "impot_societes": {
+    "taux_normal": 25,
+    "taux_reduit": 15,
+    "plafond_reduit_euros": 42500,
+    "conditions": "Taux réduit : chiffre d'affaires hors taxes limité, capital entièrement libéré et détenu à 75 % au moins par des personnes physiques. Conditions à relire à la source.",
+    "source": "https://entreprendre.service-public.gouv.fr/vosdroits/F23575",
+    "page_mise_a_jour_le": "2026-02-17",
+    "verifie_le": "2026-12-29"
+  }
+}

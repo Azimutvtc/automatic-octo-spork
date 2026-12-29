@@ -1,7 +1,9 @@
 ---
-description: Audit complet d'un projet (architecture, sécurité, tests, dette, conformité, coûts)
-argument-hint: [chemin ou nom du projet]
+description: Audit complet d'un projet (architecture, sécurité, tests, dette, conformité, coûts) ou d'un dossier juridique, comptable ou financier
+argument-hint: [chemin, nom du projet ou dossier]
 ---
+**Si la demande porte sur un dossier** (contrat, comptes, litige, société, patrimoine) et non sur un logiciel : applique `~/.claude/expertise/METHODE.md` au niveau 4, lis toutes les pièces, contrôle les comptes avec `auditeur-comptable` et la conformité avec `auditeur-conformite` si besoin, puis `contre-expert`. Rends anomalies, preuves, gravité et corrections. Sinon :
+
 Réalise l'audit du projet $ARGUMENTS (répertoire courant par défaut) selon la section « Inventaire et audit » de la directive globale.
 
 1. Inventaire : stack, structure, dépendances, services externes, CI, déploiement, documentation, tests.

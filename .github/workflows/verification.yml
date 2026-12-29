@@ -13,6 +13,8 @@ jobs:
           fetch-depth: 0
       - name: Tests du hook secret-guard
         run: bash claude-global/tests/secret-guard.test.sh
+      - name: Cabinet d'expertise (agents, commandes, fiches, calculs)
+        run: python3 claude-global/expertise/verifier.py && python3 -B claude-global/expertise/simulations/test_calculs.py
       - name: Installation dans un HOME vide
         run: HOME="$RUNNER_TEMP/home" bash claude-global/install.sh
       - name: Recherche de secrets (gitleaks, image officielle)
