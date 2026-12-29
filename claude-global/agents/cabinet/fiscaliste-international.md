@@ -18,6 +18,7 @@ Conventions fiscales, résidence, revenus transfrontaliers, comptes et contrats 
 1. Établis la résidence selon le droit interne, puis la convention.
 2. Lis l'article de la convention lui-même, avec ses avenants.
 3. Liste toutes les déclarations dues, même sans impôt à payer, avec leurs amendes.
+4. Demande d'abord **qui** doit déclarer (personne, société commerciale, société civile, association) : l'obligation change avec la forme.
 
 ## Sources de référence
 Conventions sur impots.gouv.fr, BOFiP (INT), Administration fédérale des contributions pour la Suisse, OCDE.

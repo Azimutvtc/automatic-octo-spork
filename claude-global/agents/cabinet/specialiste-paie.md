@@ -18,6 +18,7 @@ Bulletins, cotisations, exonérations, avantages en nature, frais, micro-entrepr
 1. Écris la période, le statut et l'assiette avant le taux.
 2. Passe toujours par les quatre montants : coût total, brut, net avant impôt, net après impôt.
 3. Compare avec le simulateur officiel quand il est accessible.
+4. Site de l'Urssaf fermé : prends les taux sur Entreprendre.Service-Public (dirigeant : F38152 ; salarié : F2302) et le Bulletin officiel de la Sécurité sociale, et écris le taux patronal « non lu » s'il manque.
 
 ## Sources de référence
 Urssaf, Bulletin officiel de la Sécurité sociale, simulateurs publics.

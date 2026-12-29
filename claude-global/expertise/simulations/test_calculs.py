@@ -29,4 +29,9 @@ class Calculs(unittest.TestCase):
         self.assertEqual(c.delai(D(2027, 1, 4), mois=1), D(2027, 2, 4)); self.assertEqual(c.delai(D(2027, 1, 31), mois=1), D(2027, 3, 1))  # 28 février 2027 : un dimanche
         self.assertEqual(c.delai(D(2027, 1, 4), jours=10), D(2027, 1, 14)); self.assertEqual(c.delai(D(2026, 12, 15), jours=10), D(2026, 12, 28))  # Noël, puis samedi et dimanche
         with self.assertRaises(ValueError): c.delai(D(2027, 1, 4))
+    def test_jours_francs_et_prescription(self):
+        self.assertEqual(c.delai(D(2026, 4, 2), jours=30, francs=True), D(2026, 5, 4))   # exemple officiel : reçu le 2 avril, 31e jour le 3 mai ; en 2026 c'est un dimanche
+        self.assertEqual(c.delai(D(2026, 11, 10), jours=30, francs=True), D(2026, 12, 11)); self.assertEqual(c.delai(D(2026, 11, 10), jours=30), D(2026, 12, 10))
+        self.assertEqual(c.delai(D(2026, 12, 29), mois=36, prescription=True), D(2029, 12, 29)); self.assertEqual(c.delai(D(2026, 12, 29), mois=36), D(2029, 12, 31))   # un samedi : jamais de report pour une prescription
+        with self.assertRaises(ValueError): c.delai(D(2026, 1, 1), mois=1, francs=True)
 if __name__ == "__main__": unittest.main()

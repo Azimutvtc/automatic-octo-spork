@@ -79,14 +79,18 @@ def paques(a: int) -> dt.date:
 def feries(a: int) -> set[dt.date]:
     """Jours fériés légaux, sans ceux d'Alsace-Moselle ni d'outre-mer."""
     p = paques(a); return {dt.date(a, *x) for x in ((1, 1), (5, 1), (5, 8), (7, 14), (8, 15), (11, 1), (11, 11), (12, 25))} | {p + dt.timedelta(k) for k in (1, 39, 50)}
-def delai(depart: dt.date, jours: int = 0, mois: int = 0) -> dt.date:
+def delai(depart: dt.date, jours: int = 0, mois: int = 0, francs: bool = False, prescription: bool = False) -> dt.date:
     """Articles 640 à 642 du Code de procédure civile : le jour de l'acte ne compte pas en jours ; en mois, même quantième ou dernier jour ;
-    un délai qui finit un samedi, un dimanche ou un jour férié va au premier jour ouvrable. D'autres procédures comptent autrement."""
+    un délai qui finit un samedi, un dimanche ou un jour férié va au premier jour ouvrable. D'autres procédures comptent autrement.
+    francs : ni le premier ni le dernier jour ne comptent, donc un jour de plus (réponse à une proposition de rectification fiscale).
+    prescription : durée pour agir en justice ; aucun report au jour ouvrable, la date rendue est la plus prudente."""
     if bool(jours) == bool(mois) or jours < 0 or mois < 0: raise ValueError("Donne des jours ou des mois, pas les deux.")
+    if francs and (mois or prescription): raise ValueError("Des jours francs se comptent en jours, et jamais avec une prescription.")
+    jours += francs
     if mois:
         k = depart.month - 1 + mois; a, m = depart.year + k // 12, k % 12 + 1; fin = dt.date(a, m, min(depart.day, calendar.monthrange(a, m)[1]))
     else: fin = depart + dt.timedelta(jours)
-    while fin.weekday() >= 5 or fin in feries(fin.year): fin += dt.timedelta(1)
+    while not prescription and (fin.weekday() >= 5 or fin in feries(fin.year)): fin += dt.timedelta(1)
     return fin
 
 def principal(argv=None) -> None:
@@ -95,7 +99,7 @@ def principal(argv=None) -> None:
     x = s.add_parser("tva", help="HT et TVA depuis un TTC"); x.add_argument("ttc"); x.add_argument("taux")
     x = s.add_parser("emprunt", help="mensualité et intérêts"); x.add_argument("capital"); x.add_argument("taux"); x.add_argument("mois", type=int)
     x = s.add_parser("seuil", help="seuil de rentabilité"); x.add_argument("charges_fixes"); x.add_argument("prix"); x.add_argument("cout")
-    x = s.add_parser("delai", help="fin d'un délai de procédure civile"); x.add_argument("depart", type=dt.date.fromisoformat); x.add_argument("--jours", type=int, default=0); x.add_argument("--mois", type=int, default=0)
+    x = s.add_parser("delai", help="fin d'un délai : procédure civile, jours francs ou prescription"); x.add_argument("depart", type=dt.date.fromisoformat); x.add_argument("--jours", type=int, default=0); x.add_argument("--mois", type=int, default=0); x.add_argument("--francs", action="store_true"); x.add_argument("--prescription", action="store_true")
     x = s.add_parser("amortissement", help="linéaire, clôture au 31 décembre"); x.add_argument("prix"); x.add_argument("annees", type=int); x.add_argument("debut", type=dt.date.fromisoformat)
     a = p.parse_args(argv)
     if a.quoi == "is":
@@ -103,7 +107,7 @@ def principal(argv=None) -> None:
     elif a.quoi == "tva": ht, t = depuis_ttc(centimes(a.ttc), a.taux.replace(",", ".")); print(f"HT {euros(ht)}, TVA {euros(t)}")
     elif a.quoi == "emprunt": r = emprunt(centimes(a.capital), a.taux.replace(",", "."), a.mois); print(f"Mensualité {euros(r['mensualite'])}, intérêts {euros(r['interets'])}, total {euros(r['total'])}, hors assurance")
     elif a.quoi == "seuil": r = seuil_rentabilite(*(centimes(v) for v in (a.charges_fixes, a.prix, a.cout))); print(f"{r['ventes']} ventes, soit {euros(r['chiffre_affaires'])}")
-    elif a.quoi == "delai": print(delai(a.depart, a.jours, a.mois).strftime("%d/%m/%Y"))
+    elif a.quoi == "delai": print(delai(a.depart, a.jours, a.mois, a.francs, a.prescription).strftime("%d/%m/%Y"))
     else:
         for l in amortissement_lineaire(centimes(a.prix), a.annees, a.debut): print(l["exercice"].strftime("%d/%m/%Y"), euros(l["dotation"]), "reste", euros(l["valeur_nette"]))
 if __name__ == "__main__": principal()

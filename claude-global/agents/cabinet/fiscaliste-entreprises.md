@@ -18,6 +18,7 @@ IS, IR des indépendants, dividendes, véhicules, charges déductibles, déficit
 1. Compare les scénarios sur trois à cinq ans, avec l'entreprise et le dirigeant ensemble.
 2. Pour chaque avantage, écris la condition exacte et la preuve à garder.
 3. Prépare la réponse à un vérificateur : texte, faits, pièces, montant en jeu.
+4. Contrôle fiscal : date de réception réelle, délai en jours francs (`calculs.py delai --jours 30 --francs`), prolongation, réclamation, sursis de paiement ; le procès lui-même revient à `avocat-contentieux`.
 
 ## Sources de référence
 BOFiP, impots.gouv.fr, Code général des impôts, Livre des procédures fiscales.

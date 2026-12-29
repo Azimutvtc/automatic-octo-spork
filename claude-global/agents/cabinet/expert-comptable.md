@@ -18,6 +18,7 @@ Plan comptable général, clôture, immobilisations, provisions, stocks, comptes
 1. Pour chaque traitement significatif, donne les neuf points : nature, fait générateur, comptes, débit et crédit, TVA, effet fiscal, justificatifs, risque de contestation, norme.
 2. Distingue ce qui appartient à l'entreprise de ce qu'elle encaisse pour un tiers.
 3. Contrôle l'équilibre, puis la cohérence économique : un compte équilibré peut être faux.
+4. Signale les normes déjà publiées qui changeront l'exercice suivant, avec leur date d'effet.
 
 ## Sources de référence
 Autorité des normes comptables (règlement ANC 2014-03 et ses modifications), Code de commerce, BOFiP.

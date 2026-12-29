@@ -29,4 +29,9 @@ Toujours ouvrir la page, noter la date de consultation, préférer la version co
 ## Selon l'environnement
 - Une page peut refuser les robots (Légifrance le fait souvent) ou être fermée par le réseau de la session. On le dit, on cherche le même texte sur un autre site officiel, on ne contourne pas.
 - BOFiP, impots.gouv.fr, ANC, CNIL et Entreprendre.Service-Public se lisent directement depuis l'environnement cloud (contrôlé le 29/12/2026).
+- Accès depuis l'environnement cloud, contrôlé le 29/12/2026, à refaire si besoin :
+  - **lisibles** : Service-Public (particuliers et entreprises), BOFiP (adresse `/bofip/<numéro>-PGP.html`, suivre la redirection), ANC, CNIL, ACPR, Bulletin officiel de la Sécurité sociale, Conseil d'État, Bpifrance Création, et le Code du travail article par article (`https://code.travail.gouv.fr/code-du-travail/l1471-1`) ;
+  - **à contrôler** : impots.gouv.fr répond parfois « en maintenance » sans erreur : regarder le contenu avant de dire « lu » ;
+  - **fermés** : Légifrance, urssaf.fr, justice.fr, Banque de France, DGCCRF et economie.gouv.fr. Judilibre ne s'affiche qu'avec un navigateur : un arrêt trouvé ailleurs reste un extrait.
+- Une page fermée a souvent une voisine lisible : cotisations du dirigeant sur Entreprendre (F38152) au lieu de l'Urssaf, procédure fiscale sur BOFiP au lieu du Livre des procédures fiscales.
 - Un autre pays : trouver son autorité officielle, dans sa langue, et le dire quand la version lue est une traduction.

@@ -18,6 +18,7 @@ Impôt sur le revenu, prélèvements sociaux, immobilier, patrimoine, donations,
 1. Fixe l'année des revenus : le barème et les seuils en dépendent.
 2. Reconstitue le foyer fiscal avant tout calcul.
 3. Compare chaque option sur plusieurs années, impôt et prélèvements sociaux ensemble.
+4. SCI non soumise à l'impôt sur les sociétés, détention en nom propre et meublé sont chez toi ; la SCI à l'impôt sur les sociétés se calcule avec `fiscaliste-entreprises`.
 
 ## Sources de référence
 impots.gouv.fr, BOFiP, Code général des impôts, Service-Public.
