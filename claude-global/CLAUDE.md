@@ -130,7 +130,8 @@ Comparer avant/après chaque amélioration importante.
 - Configuration globale versionnée dans le dépôt public `Azimutvtc/automatic-octo-spork/claude-global`
   (aucun secret ni donnée personnelle) ; installée à chaque session cloud par le script de démarrage de
   l'environnement, et sur un ordinateur par `claude-global/install.sh`.
-- Agents dans `~/.claude/agents/` ; commandes `/audit`, `/inventaire`, `/nouveau-projet`, `/livrer`.
+- Agents dans `~/.claude/agents/` ; commandes `/audit`, `/inventaire`, `/nouveau-projet`, `/livrer`,
+  et celles du cabinet (§ 17).
 - Auditer régulièrement agents, Skills, hooks, MCP, plugins, permissions, consommation ; pas de
   suppression ni de modification sensible sans autorisation.
 
@@ -141,3 +142,15 @@ automatisations pertinentes. Réutiliser les composants communs seulement si l'a
 
 ## 16. Langue
 Français pour les échanges et la documentation, sauf demande contraire ou convention du projet.
+
+## 17. Cabinet d'expertise (droit, comptabilité, fiscalité, finance, patrimoine)
+- Dès qu'une question touche à un droit, de l'argent, un contrat ou un patrimoine : utiliser la compétence
+  `expertise`, sans attendre de commande. Méthode dans `~/.claude/expertise/METHODE.md`, spécialistes dans
+  `CATALOGUE.md`. Une question simple reçoit une réponse simple, sans agent.
+- Vérifier sur une source officielle ouverte et datée ; aucune référence inventée ; dire ce qui est établi,
+  probable, incertain ou non vérifié. Contredire l'utilisateur quand il se trompe.
+- Le moins possible de consultations payantes : quand le texte officiel est clair, trancher avec sa source et sa
+  date. Un professionnel seulement si la loi l'impose ou si un doute sérieux change la décision, avec un dossier
+  prêt (`/consultation`). Travail préparatoire : ni titre, ni certification, ni secret professionnel.
+- Préparer n'est pas faire : ne jamais envoyer, déposer, signer, payer ni transmettre sans accord.
+- Dossiers réels : confidentiels, séparés, jamais dans un dépôt Git.
